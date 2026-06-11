@@ -1,0 +1,907 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steam Optimization Guide â€” Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --yellow: #FFE135;
+    --blue: #1B6BFF;
+    --red: #FF2D2D;
+    --green: #00C853;
+    --border: 3px solid #0a0a0a;
+    --shadow: 5px 5px 0px #0a0a0a;
+    --shadow-lg: 8px 8px 0px #0a0a0a;
+    --ff-display: 'Space Grotesk', sans-serif;
+    --ff-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--ff-display);
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* â”€â”€ LOCK SCREEN â”€â”€ */
+  #lockScreen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .lock-card {
+    background: var(--yellow);
+    border: var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 40px 44px 44px;
+    width: min(420px, 92vw);
+    position: relative;
+  }
+
+  .lock-card::before {
+    content: '';
+    position: absolute; inset: -3px; border: var(--border);
+    transform: translate(8px, 8px);
+    z-index: -1;
+    background: var(--blue);
+  }
+
+  .lock-icon {
+    font-size: 42px; margin-bottom: 16px; display: block;
+    color: var(--black);
+  }
+
+  .lock-title {
+    font-size: 28px; font-weight: 700; line-height: 1.1;
+    margin-bottom: 6px; text-transform: uppercase; letter-spacing: -0.5px;
+  }
+
+  .lock-sub {
+    font-size: 13px; font-family: var(--ff-mono);
+    color: #333; margin-bottom: 28px; line-height: 1.5;
+  }
+
+  .lock-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 8px; display: block;
+  }
+
+  .lock-input-wrap { position: relative; margin-bottom: 8px; }
+
+  .lock-input {
+    width: 100%; padding: 14px 46px 14px 16px;
+    font-family: var(--ff-mono); font-size: 15px;
+    border: var(--border); background: var(--white);
+    outline: none; color: var(--black);
+    transition: box-shadow 0.1s;
+  }
+  .lock-input:focus { box-shadow: var(--shadow); }
+
+  .lock-toggle {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; font-size: 16px;
+    color: #555; padding: 0;
+  }
+
+  .lock-error {
+    font-family: var(--ff-mono); font-size: 12px; color: var(--red);
+    font-weight: 700; margin-bottom: 18px; display: none;
+    background: #fff; border: 2px solid var(--red); padding: 6px 10px;
+  }
+  .lock-error.show { display: block; }
+
+  .lock-btn {
+    width: 100%; padding: 15px;
+    background: var(--black); color: var(--yellow);
+    font-family: var(--ff-display); font-size: 15px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border: var(--border); cursor: pointer;
+    box-shadow: 4px 4px 0 var(--blue);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .lock-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--blue); }
+  .lock-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--blue); }
+
+  .lock-footer {
+    margin-top: 20px; font-family: var(--ff-mono); font-size: 11px;
+    color: #666; text-align: center;
+  }
+
+  /* â”€â”€ SHAKE ANIMATION â”€â”€ */
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+  .shake { animation: shake 0.4s ease; }
+
+  /* â”€â”€ MAIN CONTENT â”€â”€ */
+  #mainContent { display: none; }
+  #mainContent.unlocked { display: block; }
+
+  /* â”€â”€ NOISE TEXTURE HEADER â”€â”€ */
+  .site-header {
+    background: var(--black);
+    border-bottom: var(--border);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+
+  .header-logo {
+    font-family: var(--ff-mono); font-size: 14px; font-weight: 700;
+    color: var(--yellow); text-transform: uppercase; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .header-logo i { font-size: 18px; }
+
+  .header-badge {
+    background: var(--yellow); color: var(--black);
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border: 2px solid var(--yellow);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* â”€â”€ HERO â”€â”€ */
+  .hero {
+    background: var(--yellow);
+    border-bottom: var(--border);
+    padding: 64px 24px 56px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::after {
+    content: '//STEAM//OPT//';
+    position: absolute; right: -20px; top: 50%; transform: translateY(-50%) rotate(90deg);
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    color: rgba(0,0,0,0.12); letter-spacing: 0.15em;
+    white-space: nowrap; pointer-events: none;
+  }
+
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+
+  .hero-eyebrow {
+    font-family: var(--ff-mono); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 3px; background: var(--black);
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 7vw, 72px); font-weight: 700;
+    line-height: 1.0; text-transform: uppercase;
+    letter-spacing: -2px; margin-bottom: 20px;
+    max-width: 700px;
+  }
+
+  .hero h1 span {
+    background: var(--black); color: var(--yellow);
+    display: inline; padding: 0 8px;
+  }
+
+  .hero-desc {
+    font-size: 16px; line-height: 1.7; max-width: 580px;
+    margin-bottom: 32px; font-weight: 400;
+  }
+
+  .hero-stats {
+    display: flex; gap: 0; flex-wrap: wrap;
+  }
+
+  .stat-box {
+    border: var(--border); padding: 16px 24px;
+    background: var(--white); margin-right: -3px; margin-bottom: -3px;
+    min-width: 140px;
+  }
+  .stat-box:last-child { margin-right: 0; }
+
+  .stat-num {
+    font-family: var(--ff-mono); font-size: 28px; font-weight: 700;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #444;
+  }
+
+  /* â”€â”€ BENEFITS â”€â”€ */
+  .benefits-section {
+    background: var(--black); color: var(--white);
+    border-bottom: var(--border); padding: 56px 24px;
+  }
+
+  .benefits-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 32px; opacity: 0.5;
+  }
+
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0;
+  }
+
+  .benefit-card {
+    border: 2px solid rgba(255,255,255,0.15);
+    padding: 32px 28px; position: relative;
+    transition: background 0.15s;
+  }
+  .benefit-card:hover { background: rgba(255,225,53,0.08); }
+  .benefit-card + .benefit-card { border-left: none; }
+
+  .benefit-icon-wrap {
+    width: 48px; height: 48px;
+    background: var(--yellow); border: 2px solid var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 20px; color: var(--black);
+  }
+
+  .benefit-title {
+    font-size: 18px; font-weight: 700; margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: -0.3px;
+  }
+
+  .benefit-desc { font-size: 14px; line-height: 1.65; opacity: 0.75; }
+
+  /* â”€â”€ PHASES â”€â”€ */
+  .phases-section { padding: 64px 24px; }
+  .phases-inner { max-width: 1100px; margin: 0 auto; }
+
+  .phases-header { margin-bottom: 48px; }
+  .phases-header h2 {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+    text-transform: uppercase; letter-spacing: -1px; line-height: 1.1;
+  }
+  .phases-header h2 em {
+    font-style: normal; background: var(--yellow);
+    padding: 0 6px; border-bottom: 3px solid var(--black);
+  }
+
+  .phase-block { margin-bottom: 48px; }
+
+  .phase-heading {
+    display: flex; align-items: stretch; gap: 0;
+    margin-bottom: 24px;
+  }
+
+  .phase-num {
+    background: var(--black); color: var(--yellow);
+    font-family: var(--ff-mono); font-size: 22px; font-weight: 700;
+    padding: 16px 22px; border: var(--border); border-right: none;
+    display: flex; align-items: center; justify-content: center;
+    min-width: 72px; line-height: 1;
+  }
+
+  .phase-title-box {
+    background: var(--yellow); border: var(--border);
+    padding: 16px 24px; flex: 1;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .phase-title-box i { font-size: 20px; }
+  .phase-title-box h3 {
+    font-size: 20px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: -0.3px; line-height: 1.1;
+  }
+  .phase-title-box p {
+    font-size: 12px; font-family: var(--ff-mono);
+    margin-top: 2px; color: #444;
+  }
+
+  /* Download cards */
+  .dl-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+  }
+
+  .dl-card {
+    border: var(--border); padding: 24px 22px;
+    background: var(--white); margin-right: -3px; margin-bottom: -3px;
+    position: relative; overflow: hidden;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .dl-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); z-index: 1; }
+
+  .dl-card-num {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: #888; margin-bottom: 10px;
+  }
+
+  .dl-card-name {
+    font-size: 17px; font-weight: 700; margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: -0.3px;
+  }
+
+  .dl-card-file {
+    font-family: var(--ff-mono); font-size: 12px;
+    background: #f0ebe0; border: 2px solid #0a0a0a;
+    padding: 4px 8px; display: inline-block; margin-bottom: 12px;
+  }
+
+  .dl-card-desc { font-size: 13px; line-height: 1.6; color: #444; margin-bottom: 16px; }
+
+  .dl-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--black); color: var(--yellow);
+    font-family: var(--ff-mono); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 10px 16px; border: var(--border); text-decoration: none;
+    box-shadow: 3px 3px 0 var(--blue);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .dl-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--blue); }
+  .dl-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--blue); }
+
+  /* Steps */
+  .steps-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+  .step-item {
+    display: flex; gap: 0; border: var(--border);
+    margin-bottom: -3px; background: var(--white);
+    position: relative; transition: box-shadow 0.1s;
+  }
+  .step-item:hover { box-shadow: var(--shadow); z-index: 1; }
+
+  .step-num {
+    background: var(--blue); color: var(--white);
+    font-family: var(--ff-mono); font-size: 18px; font-weight: 700;
+    min-width: 60px; display: flex; align-items: center; justify-content: center;
+    border-right: var(--border); flex-shrink: 0;
+  }
+
+  .step-content { padding: 18px 22px; flex: 1; }
+  .step-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-desc { font-size: 13px; line-height: 1.65; color: #333; }
+
+  .step-path {
+    font-family: var(--ff-mono); font-size: 12px;
+    background: #f0ebe0; border: 2px solid var(--black);
+    padding: 5px 10px; display: inline-block; margin-top: 8px;
+  }
+
+  .step-warn {
+    margin-top: 10px; padding: 8px 12px;
+    background: #fff3cd; border: 2px solid #0a0a0a;
+    font-family: var(--ff-mono); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; color: #7a5c00;
+  }
+
+  .step-info {
+    margin-top: 10px; padding: 8px 12px;
+    background: #d0e8ff; border: 2px solid #0a0a0a;
+    font-family: var(--ff-mono); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; color: #0a3a6e;
+  }
+
+  .step-item.phase3 .step-num { background: var(--red); }
+  .step-item.phase4 .step-num { background: var(--green); color: var(--black); }
+
+  /* â”€â”€ VERIFICATION â”€â”€ */
+  .verify-section {
+    background: var(--black); color: var(--white);
+    border-top: var(--border); border-bottom: var(--border);
+    padding: 56px 24px;
+  }
+  .verify-inner { max-width: 1100px; margin: 0 auto; }
+
+  .verify-checklist { display: flex; flex-direction: column; gap: 0; }
+
+  .verify-item {
+    display: flex; align-items: flex-start; gap: 0;
+    border: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: -2px; padding: 0;
+    cursor: pointer; transition: background 0.1s;
+    user-select: none;
+  }
+  .verify-item:hover { background: rgba(255,255,255,0.04); }
+  .verify-item.checked { background: rgba(0,200,83,0.1); border-color: var(--green); }
+
+  .verify-check {
+    width: 60px; min-height: 60px; flex-shrink: 0;
+    border-right: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: rgba(255,255,255,0.2);
+    transition: color 0.15s;
+  }
+  .verify-item.checked .verify-check { color: var(--green); }
+
+  .verify-body { padding: 16px 20px; }
+  .verify-title { font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
+  .verify-desc { font-size: 13px; opacity: 0.65; line-height: 1.5; font-family: var(--ff-mono); }
+  .verify-item.checked .verify-title { color: var(--green); }
+
+  .verify-complete {
+    margin-top: 24px; padding: 20px 24px;
+    background: var(--green); border: var(--border);
+    color: var(--black); display: none;
+    font-weight: 700; font-size: 15px; text-transform: uppercase;
+    letter-spacing: 0.06em; align-items: center; gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .verify-complete.show { display: flex; }
+
+  /* â”€â”€ KEYBOARD SHORTCUT BADGE â”€â”€ */
+  .kbd {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    background: var(--yellow); color: var(--black);
+    border: 2px solid var(--black); padding: 2px 7px;
+    display: inline-block;
+  }
+
+  /* â”€â”€ FOOTER â”€â”€ */
+  .site-footer {
+    background: var(--yellow); border-top: var(--border);
+    padding: 32px 24px;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-brand {
+    font-family: var(--ff-mono); font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .footer-note {
+    font-family: var(--ff-mono); font-size: 11px; color: #555;
+  }
+
+  /* â”€â”€ PROGRESS BAR â”€â”€ */
+  .prog-bar-outer {
+    height: 6px; background: rgba(255,255,255,0.1);
+    position: sticky; top: 60px; z-index: 99;
+    border-bottom: 2px solid var(--black);
+  }
+  .prog-bar-inner {
+    height: 100%; background: var(--yellow);
+    width: 0%; transition: width 0.2s;
+  }
+
+  /* â”€â”€ RESPONSIVE â”€â”€ */
+  @media (max-width: 600px) {
+    .benefit-card + .benefit-card { border-left: var(--border); border-top: none; }
+    .hero h1 { letter-spacing: -1px; }
+    .phase-num { min-width: 52px; font-size: 18px; padding: 12px 14px; }
+    .stat-box { min-width: 110px; }
+    .dl-grid { grid-template-columns: 1fr; }
+    .dl-card { margin-right: 0; }
+    .hero-stats { flex-direction: column; }
+    .stat-box { margin-right: 0; border-top: none; }
+    .stat-box:first-child { border-top: var(--border); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â• LOCK SCREEN â•â•â•â•â•â•â•â•â•â•â• -->
+<div id="lockScreen" role="dialog" aria-modal="true" aria-label="Password required">
+  <div class="lock-card">
+    <i class="fa-solid fa-lock lock-icon"></i>
+    <div class="lock-title">Access<br>Required</div>
+    <div class="lock-sub">// Steam Optimization Guide<br>// Admin-only document</div>
+    <label class="lock-label" for="pwInput">Enter password</label>
+    <div class="lock-input-wrap">
+      <input class="lock-input" type="password" id="pwInput" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" autocomplete="current-password" spellcheck="false">
+      <button class="lock-toggle" onclick="togglePw()" aria-label="Show/hide password" tabindex="0">
+        <i class="fa-regular fa-eye" id="eyeIcon"></i>
+      </button>
+    </div>
+    <div class="lock-error" id="lockError">
+      <i class="fa-solid fa-triangle-exclamation"></i> Wrong password. Try again.
+    </div>
+    <button class="lock-btn" onclick="checkPw()" id="unlockBtn">
+      <i class="fa-solid fa-unlock-keyhole"></i>&nbsp; Unlock Guide
+    </button>
+    <div class="lock-footer">This page is hosted privately. Authorized users only.</div>
+  </div>
+</div>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â• MAIN CONTENT â•â•â•â•â•â•â•â•â•â•â• -->
+<div id="mainContent">
+
+  <!-- Progress bar -->
+  <div class="prog-bar-outer"><div class="prog-bar-inner" id="readingProg"></div></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-logo" href="index.html" style="text-decoration: none;">
+        <i class="fa-brands fa-steam"></i>
+        Steam Opt Guide
+      </a>
+      <div class="header-badge">
+        <i class="fa-solid fa-shield-halved"></i> Admin Access
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Steam Client Toolkit</div>
+      <h1>Performance<br><span>Optimization</span><br>Guide</h1>
+      <p class="hero-desc">
+        A complete walkthrough to dramatically speed up Steam's UI, slash RAM usage,
+        and eliminate client crashes â€” using lightweight mods and plugins.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num"><i class="fa-solid fa-bolt" style="font-size:20px;color:var(--blue)"></i></div>
+          <div class="stat-label">Faster UI</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num"><i class="fa-solid fa-microchip" style="font-size:20px;color:var(--blue)"></i></div>
+          <div class="stat-label">Lower RAM</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num"><i class="fa-solid fa-shield-halved" style="font-size:20px;color:var(--blue)"></i></div>
+          <div class="stat-label">No Crashes</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Setup Phases</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits-section">
+    <div class="benefits-inner">
+      <div class="section-label">// Core use cases &amp; benefits</div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon-wrap"><i class="fa-solid fa-gauge-high"></i></div>
+          <div class="benefit-title">Enhanced client speed</div>
+          <div class="benefit-desc">Disables heavy, unoptimized background web views â€” resulting in a snappy, lightweight Steam interface with near-instant response times.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon-wrap"><i class="fa-solid fa-memory"></i></div>
+          <div class="benefit-title">Low RAM consumption</div>
+          <div class="benefit-desc">Dramatically reduces Steam's memory footprint, freeing up critical RAM so your games get every megabyte they need.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon-wrap"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="benefit-title">Crash prevention</div>
+          <div class="benefit-desc">Minimizes memory leaks and client hangs â€” ensuring a rock-solid background environment that never interrupts your gameplay.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Phases -->
+  <section class="phases-section">
+    <div class="phases-inner">
+      <div class="phases-header">
+        <div class="section-label" style="margin-bottom:12px">// Installation walkthrough</div>
+        <h2>Four phases to<br><em>full optimization</em></h2>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase-block">
+        <div class="phase-heading">
+          <div class="phase-num">01</div>
+          <div class="phase-title-box">
+            <i class="fa-solid fa-download"></i>
+            <div>
+              <h3>Prerequisites &amp; Downloads</h3>
+              <p>Download all required components before starting setup</p>
+            </div>
+          </div>
+        </div>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <div class="dl-card-num">Download 01 / 03</div>
+            <div class="dl-card-name"><i class="fa-solid fa-gear"></i>&nbsp; SteamTools Core</div>
+            <div class="dl-card-file">steamtools.exe</div>
+            <div class="dl-card-desc">The core framework. Run this installer first â€” it sets up the base hooks Steam needs for all subsequent mods.</div>
+            <a class="dl-btn" href="https://steamtools.net/" target="_blank" rel="noopener">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> steamtools.net
+            </a>
+          </div>
+          <div class="dl-card">
+            <div class="dl-card-num">Download 02 / 03</div>
+            <div class="dl-card-name"><i class="fa-solid fa-cube"></i>&nbsp; MelonLoader Client</div>
+            <div class="dl-card-file">MelonLoader installer</div>
+            <div class="dl-card-desc">The mod-loading framework. Required to load performance mods into Steam. Follow the SteamBrew setup guide.</div>
+            <a class="dl-btn" href="https://docs.steambrew.app/users/getting-started/installation" target="_blank" rel="noopener">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> SteamBrew Docs
+            </a>
+          </div>
+          <div class="dl-card">
+            <div class="dl-card-num">Download 03 / 03</div>
+            <div class="dl-card-name"><i class="fa-brands fa-github"></i>&nbsp; LTSteamPlugin Mod</div>
+            <div class="dl-card-file">ltsteamplugin.zip</div>
+            <div class="dl-card-desc">The actual performance optimization plugin. Download the latest release archive from GitHub.</div>
+            <a class="dl-btn" href="https://github.com/madoiscool/ltsteamplugin/releases" target="_blank" rel="noopener">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> GitHub Releases
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-block">
+        <div class="phase-heading">
+          <div class="phase-num">02</div>
+          <div class="phase-title-box">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <div>
+              <h3>Core Software Installation</h3>
+              <p>Hook the frameworks into your Steam client precisely</p>
+            </div>
+          </div>
+        </div>
+        <ul class="steps-list" aria-label="Phase 2 steps">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-play"></i>&nbsp; Run SteamTools installer</div>
+              <div class="step-desc">Execute the downloaded <code>steamtools.exe</code> and complete the setup wizard to the end.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-folder-open"></i>&nbsp; Target your Steam directory</div>
+              <div class="step-desc">Launch the MelonLoader installer and point it at your Steam installation directory.</div>
+              <div class="step-path"><i class="fa-solid fa-folder"></i>&nbsp; C:\Program Files (x86)\Steam</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-brands fa-steam"></i>&nbsp; Steam launches automatically</div>
+              <div class="step-desc">Upon successful MelonLoader installation, Steam will launch on its own. Let it fully load.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-bell"></i>&nbsp; Confirm the MelonLoader popup</div>
+              <div class="step-desc">Watch for the MelonLoader notification confirming the framework has successfully initialized.</div>
+              <div class="step-info"><i class="fa-solid fa-circle-info"></i>&nbsp; No popup? Restart Steam once and check again.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-power-off"></i>&nbsp; Fully close Steam</div>
+              <div class="step-desc">Right-click the Steam icon in your system tray â†’ Exit. Do not just close the window.</div>
+              <div class="step-warn"><i class="fa-solid fa-triangle-exclamation"></i>&nbsp; Steam must NOT be running in the background before Phase 3.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-block">
+        <div class="phase-heading">
+          <div class="phase-num">03</div>
+          <div class="phase-title-box" style="background:var(--red);color:var(--white);">
+            <i class="fa-solid fa-folder-tree"></i>
+            <div>
+              <h3>Plugin Deployment</h3>
+              <p>Manually place the plugin into the correct directory structure</p>
+            </div>
+          </div>
+        </div>
+        <ul class="steps-list" aria-label="Phase 3 steps">
+          <li class="step-item phase3">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-folder-open"></i>&nbsp; Open Steam installation directory</div>
+              <div class="step-desc">Open File Explorer and navigate to your main Steam folder.</div>
+              <div class="step-path">C:\Program Files (x86)\Steam</div>
+            </div>
+          </li>
+          <li class="step-item phase3">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-folder"></i>&nbsp; Locate the <code>plugins</code> folder</div>
+              <div class="step-desc">This folder was created by MelonLoader during Phase 2. It lives inside your Steam directory.</div>
+              <div class="step-path">Steam\plugins\</div>
+            </div>
+          </li>
+          <li class="step-item phase3">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-folder-plus"></i>&nbsp; Create a <code>tools</code> folder inside <code>plugins</code></div>
+              <div class="step-desc">Right-click inside the plugins directory â†’ New â†’ Folder. Name it exactly <code>tools</code> (all lowercase).</div>
+              <div class="step-path">Steam\plugins\tools\</div>
+            </div>
+          </li>
+          <li class="step-item phase3">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-file-zipper"></i>&nbsp; Move <code>ltsteamplugin.zip</code> into <code>tools</code></div>
+              <div class="step-desc">Copy or move the downloaded ZIP archive into the new <code>tools</code> folder.</div>
+              <div class="step-path">Steam\plugins\tools\ltsteamplugin.zip</div>
+            </div>
+          </li>
+          <li class="step-item phase3">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-box-open"></i>&nbsp; Extract ZIP directly into <code>tools</code></div>
+              <div class="step-desc">Right-click <code>ltsteamplugin.zip</code> â†’ Extract Here. Files must land directly inside <code>tools\</code>, not in a nested subfolder.</div>
+            </div>
+          </li>
+          <li class="step-item phase3">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <div class="step-title"><i class="fa-solid fa-trash"></i>&nbsp; Delete the original ZIP</div>
+              <div class="step-desc">Remove <code>ltsteamplugin.zip</code> after verifying the extraction is complete.</div>
+              <div class="step-warn"><i class="fa-solid fa-triangle-exclamation"></i>&nbsp; No ZIP file should remain in <code>tools\</code> â€” only the extracted files.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Phase 4 header -->
+      <div class="phase-block" style="margin-bottom:0">
+        <div class="phase-heading">
+          <div class="phase-num" style="background:var(--green);color:var(--black)">04</div>
+          <div class="phase-title-box" style="background:var(--black);color:var(--white);">
+            <i class="fa-solid fa-circle-check" style="color:var(--green)"></i>
+            <div>
+              <h3>Verification &amp; Performance Check</h3>
+              <p>Confirm the plugin loaded and measure the impact</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verification checklist -->
+  <section class="verify-section">
+    <div class="verify-inner">
+      <div class="section-label">// Tick each item as you complete it</div>
+      <div class="verify-checklist" id="verifyList">
+        <div class="verify-item" onclick="toggleVerify(this)" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="verify-check"><i class="fa-solid fa-check"></i></div>
+          <div class="verify-body">
+            <div class="verify-title"><i class="fa-brands fa-steam"></i>&nbsp; Relaunch Steam</div>
+            <div class="verify-desc">Open Steam normally â€” MelonLoader auto-scans on startup.</div>
+          </div>
+        </div>
+        <div class="verify-item" onclick="toggleVerify(this)" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="verify-check"><i class="fa-solid fa-check"></i></div>
+          <div class="verify-body">
+            <div class="verify-title"><i class="fa-solid fa-magnifying-glass"></i>&nbsp; MelonLoader scans plugins/tools</div>
+            <div class="verify-desc">Watch for the MelonLoader console confirming the optimization mod loaded successfully.</div>
+          </div>
+        </div>
+        <div class="verify-item" onclick="toggleVerify(this)" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="verify-check"><i class="fa-solid fa-check"></i></div>
+          <div class="verify-body">
+            <div class="verify-title"><i class="fa-solid fa-chart-line"></i>&nbsp; Open Windows Task Manager</div>
+            <div class="verify-desc">Press <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">Esc</span> to open Task Manager.</div>
+          </div>
+        </div>
+        <div class="verify-item" onclick="toggleVerify(this)" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="verify-check"><i class="fa-solid fa-check"></i></div>
+          <div class="verify-body">
+            <div class="verify-title"><i class="fa-solid fa-memory"></i>&nbsp; Confirm reduced RAM &amp; faster UI</div>
+            <div class="verify-desc">Steam's memory usage should be noticeably lower. The client should feel instant and responsive.</div>
+          </div>
+        </div>
+      </div>
+      <div class="verify-complete" id="doneMsg">
+        <i class="fa-solid fa-party-horn" style="font-size:28px"></i>
+        <div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:2px">Setup complete!</div>
+          <div style="font-weight:400;font-size:13px;opacity:0.8;font-family:var(--ff-mono)">Steam is now fully optimized. All systems go.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="fa-brands fa-steam"></i>&nbsp; Steam Opt Guide &mdash; Gajjar
+      </div>
+      <div class="footer-note">
+        <a href="tc.html" style="color: inherit; text-decoration: underline;">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        // For personal use. Hosted on GitHub Pages.
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /mainContent -->
+
+<script>
+const PASS = 'steam-admin-gajjar';
+
+function checkPw() {
+  const val = document.getElementById('pwInput').value;
+  const card = document.querySelector('.lock-card');
+  if (val === PASS) {
+    document.getElementById('lockScreen').style.opacity = '0';
+    document.getElementById('lockScreen').style.transition = 'opacity 0.4s';
+    setTimeout(() => {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('mainContent').classList.add('unlocked');
+    }, 400);
+  } else {
+    document.getElementById('lockError').classList.add('show');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+document.getElementById('pwInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') checkPw();
+  document.getElementById('lockError').classList.remove('show');
+});
+
+function togglePw() {
+  const inp = document.getElementById('pwInput');
+  const icon = document.getElementById('eyeIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'fa-regular fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    icon.className = 'fa-regular fa-eye';
+  }
+}
+
+function toggleVerify(el) {
+  el.classList.toggle('checked');
+  el.setAttribute('aria-checked', el.classList.contains('checked'));
+  const all = document.querySelectorAll('.verify-item');
+  const done = document.querySelectorAll('.verify-item.checked');
+  document.getElementById('doneMsg').classList.toggle('show', done.length === all.length);
+}
+
+document.querySelectorAll('.verify-item').forEach(item => {
+  item.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleVerify(item); } });
+});
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('readingProg').style.width = pct + '%';
+});
+</script>
+</body>
+</html>

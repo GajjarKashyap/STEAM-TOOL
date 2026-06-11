@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions — Steam Opt Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --yellow: #FFE135;
+    --blue: #1B6BFF;
+    --red: #FF2D2D;
+    --green: #00C853;
+    --border: 3px solid #0a0a0a;
+    --shadow: 5px 5px 0px #0a0a0a;
+    --shadow-lg: 8px 8px 0px #0a0a0a;
+    --ff-display: 'Space Grotesk', sans-serif;
+    --ff-mono: 'Space Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--ff-display);
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--black);
+    border-bottom: var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 1000px; margin: 0 auto;
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .header-logo {
+    font-family: var(--ff-mono); font-size: 14px; font-weight: 700;
+    color: var(--yellow); text-transform: uppercase; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .header-logo:hover { opacity: 0.8; }
+  .header-badge {
+    background: var(--yellow); color: var(--black);
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border: 2px solid var(--yellow);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black); color: var(--white);
+    border-bottom: var(--border);
+    padding: 56px 24px 48px;
+  }
+  .hero-inner { max-width: 1000px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 16px; opacity: 0.5;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 3px; background: var(--yellow);
+  }
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 60px); font-weight: 700;
+    text-transform: uppercase; letter-spacing: -1.5px; line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero-meta {
+    font-family: var(--ff-mono); font-size: 12px; opacity: 0.5;
+    display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-desc {
+    font-size: 15px; line-height: 1.7; max-width: 640px;
+    opacity: 0.8; border-left: 3px solid var(--yellow);
+    padding-left: 16px;
+  }
+
+  /* ── TOC ── */
+  .toc-section {
+    background: var(--yellow); border-bottom: var(--border);
+    padding: 32px 24px;
+  }
+  .toc-inner { max-width: 1000px; margin: 0 auto; }
+  .toc-label {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px;
+  }
+  .toc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0;
+  }
+  .toc-item {
+    border: 2px solid var(--black); padding: 10px 14px;
+    font-family: var(--ff-mono); font-size: 12px; font-weight: 700;
+    text-decoration: none; color: var(--black);
+    margin-right: -2px; margin-bottom: -2px;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.1s;
+  }
+  .toc-item:hover { background: var(--black); color: var(--yellow); }
+  .toc-num { opacity: 0.5; }
+
+  /* ── MAIN LAYOUT ── */
+  .tc-body { max-width: 1000px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* ── SECTION BLOCKS ── */
+  .tc-section { margin-bottom: 48px; scroll-margin-top: 80px; }
+
+  .tc-section-head {
+    display: flex; align-items: stretch; gap: 0;
+    margin-bottom: 24px; box-shadow: var(--shadow);
+  }
+  .tc-section-num {
+    background: var(--blue); color: var(--white);
+    font-family: var(--ff-mono); font-size: 16px; font-weight: 700;
+    padding: 14px 20px; border: var(--border); border-right: none;
+    display: flex; align-items: center; min-width: 64px; justify-content: center;
+  }
+  .tc-section-title {
+    background: var(--white); border: var(--border);
+    padding: 14px 22px; flex: 1;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .tc-section-title i { font-size: 18px; color: var(--blue); flex-shrink: 0; }
+  .tc-section-title h2 {
+    font-size: 17px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: -0.2px;
+  }
+
+  /* ── CLAUSE ROWS ── */
+  .clause-list { display: flex; flex-direction: column; gap: 0; }
+
+  .clause {
+    border: var(--border); margin-bottom: -3px;
+    display: flex; background: var(--white);
+    transition: box-shadow 0.1s;
+  }
+  .clause:hover { box-shadow: var(--shadow); z-index: 1; position: relative; }
+
+  .clause-id {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    color: var(--white); background: var(--black);
+    padding: 16px 12px; min-width: 52px; text-align: center;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 18px; flex-shrink: 0; letter-spacing: 0.04em;
+  }
+
+  .clause-body { padding: 16px 20px; flex: 1; }
+  .clause-text {
+    font-size: 14px; line-height: 1.75; color: #1a1a1a;
+  }
+  .clause-text code {
+    font-family: var(--ff-mono); font-size: 12px;
+    background: #ece7dc; border: 1.5px solid var(--black);
+    padding: 1px 6px;
+  }
+
+  .clause-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--ff-mono); font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 2px 8px; border: 2px solid; margin-top: 8px;
+  }
+  .tag-buyer { border-color: var(--green); color: var(--green); background: #e6fff0; }
+  .tag-seller { border-color: var(--blue); color: var(--blue); background: #e6f0ff; }
+  .tag-mutual { border-color: #888; color: #555; background: #f0ede6; }
+  .tag-critical { border-color: var(--red); color: var(--red); background: #fff0f0; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    border: var(--border); padding: 20px 22px;
+    margin-bottom: 24px; position: relative;
+  }
+  .highlight-box.yellow { background: var(--yellow); box-shadow: var(--shadow); }
+  .highlight-box.dark { background: var(--black); color: var(--white); }
+  .highlight-box h3 {
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .highlight-box p { font-size: 13px; line-height: 1.7; }
+  .highlight-box.dark p { opacity: 0.8; }
+
+  /* ── ACCEPTANCE BOX ── */
+  .acceptance-box {
+    background: var(--black); color: var(--white);
+    border: var(--border); padding: 32px 28px;
+    box-shadow: var(--shadow-lg); margin-top: 48px;
+  }
+  .acceptance-box h2 {
+    font-size: 22px; font-weight: 700; text-transform: uppercase;
+    margin-bottom: 12px; color: var(--yellow);
+  }
+  .acceptance-box p {
+    font-size: 14px; line-height: 1.75; opacity: 0.8; margin-bottom: 20px;
+  }
+  .acceptance-date {
+    font-family: var(--ff-mono); font-size: 12px; opacity: 0.5;
+    border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px;
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--yellow); border-top: var(--border);
+    padding: 28px 24px;
+  }
+  .footer-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-brand { font-family: var(--ff-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+  .footer-note { font-family: var(--ff-mono); font-size: 11px; color: #555; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--black); color: var(--yellow);
+    font-family: var(--ff-mono); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; padding: 10px 16px;
+    border: var(--border); text-decoration: none;
+    box-shadow: 3px 3px 0 var(--blue);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .back-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--blue); }
+
+  /* ── DIVIDER ── */
+  .tc-divider {
+    border: none; border-top: var(--border);
+    margin: 48px 0;
+  }
+
+  @media (max-width: 600px) {
+    .toc-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { letter-spacing: -0.5px; }
+    .tc-section-num { min-width: 50px; padding: 12px 12px; font-size: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="header-logo" href="index.html">
+      <i class="fa-brands fa-steam"></i> Steam Opt Guide
+    </a>
+    <div class="header-badge"><i class="fa-solid fa-scale-balanced"></i> Legal</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Legal document</div>
+    <h1>Terms &amp;<br><span>Conditions</span></h1>
+    <div class="hero-meta">
+      <span><i class="fa-regular fa-calendar"></i> Effective: June 2025</span>
+      <span><i class="fa-solid fa-code-branch"></i> Version 1.0</span>
+      <span><i class="fa-solid fa-language"></i> English (IN)</span>
+    </div>
+    <p class="hero-desc">
+      These Terms &amp; Conditions govern your access to and use of all digital services,
+      game rentals, software access, and related offerings provided through this platform.
+      Please read carefully before using any service.
+    </p>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc-section" aria-label="Table of contents">
+  <div class="toc-inner">
+    <div class="toc-label">// Table of contents — jump to section</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#s1"><span class="toc-num">01</span> Definitions</a>
+      <a class="toc-item" href="#s2"><span class="toc-num">02</span> Scope of Services</a>
+      <a class="toc-item" href="#s3"><span class="toc-num">03</span> Pricing &amp; Payments</a>
+      <a class="toc-item" href="#s4"><span class="toc-num">04</span> Rental Services</a>
+      <a class="toc-item" href="#s5"><span class="toc-num">05</span> Refunds &amp; Cancellations</a>
+      <a class="toc-item" href="#s6"><span class="toc-num">06</span> Ownership &amp; Licensing</a>
+      <a class="toc-item" href="#s7"><span class="toc-num">07</span> User Obligations</a>
+      <a class="toc-item" href="#s8"><span class="toc-num">08</span> Service Availability</a>
+      <a class="toc-item" href="#s9"><span class="toc-num">09</span> Suspension &amp; Termination</a>
+      <a class="toc-item" href="#s10"><span class="toc-num">10</span> Liability</a>
+      <a class="toc-item" href="#s11"><span class="toc-num">11</span> Dispute Resolution</a>
+      <a class="toc-item" href="#s12"><span class="toc-num">12</span> Modifications</a>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN BODY -->
+<main class="tc-body">
+
+  <div class="highlight-box yellow">
+    <h3><i class="fa-solid fa-circle-info"></i> Plain-language summary</h3>
+    <p>These terms cover both game rental/resale services and general use of this website. Both parties — the Seller and the Customer — have defined rights and obligations. Nothing here removes your rights under applicable consumer protection law.</p>
+  </div>
+
+  <!-- §1 DEFINITIONS -->
+  <section class="tc-section" id="s1">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§1</div>
+      <div class="tc-section-title"><i class="fa-solid fa-book"></i><h2>Definitions</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">1.1</div><div class="clause-body"><p class="clause-text"><strong>"Seller"</strong> refers to the owner, operator, and administrator of this platform and all associated digital services offered herein.</p></div></div>
+      <div class="clause"><div class="clause-id">1.2</div><div class="clause-body"><p class="clause-text"><strong>"Customer"</strong> or <strong>"User"</strong> refers to any individual who accesses, uses, purchases, rents, or otherwise engages with any Service provided by the Seller.</p></div></div>
+      <div class="clause"><div class="clause-id">1.3</div><div class="clause-body"><p class="clause-text"><strong>"Services"</strong> refers collectively to game access, rental services, software licenses, account access, digital products, subscriptions, and any other offerings made available by the Seller.</p></div></div>
+      <div class="clause"><div class="clause-id">1.4</div><div class="clause-body"><p class="clause-text"><strong>"Game Access"</strong> refers to any temporary, limited, or conditional permission granted to a Customer to use a specific game title via an account or license controlled by the Seller.</p></div></div>
+      <div class="clause"><div class="clause-id">1.5</div><div class="clause-body"><p class="clause-text"><strong>"Rental Period"</strong> refers to the fixed duration for which Game Access is granted under a rental arrangement, as specified at the time of transaction.</p></div></div>
+      <div class="clause"><div class="clause-id">1.6</div><div class="clause-body"><p class="clause-text"><strong>"Platform"</strong> refers to any website, application, communication channel, or interface through which the Seller delivers or advertises Services.</p></div></div>
+    </div>
+  </section>
+
+  <!-- §2 SCOPE -->
+  <section class="tc-section" id="s2">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§2</div>
+      <div class="tc-section-title"><i class="fa-solid fa-sitemap"></i><h2>Scope of Services</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">2.1</div><div class="clause-body"><p class="clause-text">The Seller offers digital game access, rental services, and related software guidance through this platform. The nature and availability of each Service is described at the point of offer.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+      <div class="clause"><div class="clause-id">2.2</div><div class="clause-body"><p class="clause-text">Services are intended for personal, non-commercial use only unless a separate written commercial agreement has been executed between the Seller and the Customer.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer obligation</span></div></div>
+      <div class="clause"><div class="clause-id">2.3</div><div class="clause-body"><p class="clause-text">By accessing any Service, the Customer represents that they are at least 13 years of age, or have obtained verifiable parental or guardian consent where required by applicable law.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer obligation</span></div></div>
+      <div class="clause"><div class="clause-id">2.4</div><div class="clause-body"><p class="clause-text">These Terms apply to all Services offered by the Seller, whether accessed via this website, direct messaging, third-party platforms, or any other communication channel.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+    </div>
+  </section>
+
+  <!-- §3 PRICING -->
+  <section class="tc-section" id="s3">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§3</div>
+      <div class="tc-section-title"><i class="fa-solid fa-Indian-rupee-sign"></i><h2>Pricing &amp; Payments</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">3.1</div><div class="clause-body"><p class="clause-text">All prices are set by the Seller and displayed at the time of transaction. Discounts, where offered, are applied against the current publicly listed retail or Steam Store price of the relevant product.</p></div></div>
+      <div class="clause"><div class="clause-id">3.2</div><div class="clause-body"><p class="clause-text">Promotional discounts, where applicable, may range between <code>75%</code> and <code>99%</code> of the current retail price. Such discounts are offered at the Seller's discretion and are not guaranteed for any Customer or transaction.</p><span class="clause-tag tag-seller"><i class="fa-solid fa-store"></i> Seller discretion</span></div></div>
+      <div class="clause"><div class="clause-id">3.3</div><div class="clause-body"><p class="clause-text">Prices displayed during negotiations, quotations, or informal communications are estimates only and do not constitute a binding offer until confirmed in writing by the Seller.</p><span class="clause-tag tag-critical"><i class="fa-solid fa-triangle-exclamation"></i> Important</span></div></div>
+      <div class="clause"><div class="clause-id">3.4</div><div class="clause-body"><p class="clause-text">An advance payment of a minimum of <code>50%</code> of the agreed transaction value may be required to initiate processing. The Seller will clearly communicate any advance requirement prior to payment.</p></div></div>
+      <div class="clause"><div class="clause-id">3.5</div><div class="clause-body"><p class="clause-text">If a price change occurs between the time of quotation and time of payment, the Seller shall notify the Customer of the revised amount. The Customer may accept the revised price or cancel the transaction. Cancellation under this clause entitles the Customer to a full refund of any advance already paid.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">3.6</div><div class="clause-body"><p class="clause-text">All payments are final once the Service has been delivered and access confirmed, except as provided under Section 5 (Refunds &amp; Cancellations).</p></div></div>
+    </div>
+  </section>
+
+  <!-- §4 RENTAL -->
+  <section class="tc-section" id="s4">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§4</div>
+      <div class="tc-section-title"><i class="fa-solid fa-gamepad"></i><h2>Rental Services</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">4.1</div><div class="clause-body"><p class="clause-text">Rental services provide temporary Game Access for a defined Rental Period. The duration and terms of each rental are confirmed at the point of transaction.</p></div></div>
+      <div class="clause"><div class="clause-id">4.2</div><div class="clause-body"><p class="clause-text">Rental fees are calculated as a percentage of the game's current retail or Steam Store value, typically between <code>25%</code> and <code>50%</code> per rental period, as communicated to the Customer before payment.</p></div></div>
+      <div class="clause"><div class="clause-id">4.3</div><div class="clause-body"><p class="clause-text">Rental fees do not accumulate toward ownership. No partial or full ownership right is transferred through any number of rental payments unless a separate written ownership agreement is signed by both parties.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+      <div class="clause"><div class="clause-id">4.4</div><div class="clause-body"><p class="clause-text">The Seller will make reasonable efforts to ensure Game Access remains functional for the full Rental Period. If access is interrupted due to causes within the Seller's control for more than <code>24 hours</code>, the Customer is entitled to a proportional extension or partial refund.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">4.5</div><div class="clause-body"><p class="clause-text">Upon expiry of the Rental Period, Game Access will be revoked. The Customer will receive reasonable advance notice (where technically feasible) before access ends.</p></div></div>
+      <div class="clause"><div class="clause-id">4.6</div><div class="clause-body"><p class="clause-text">Game saves, progress, achievements, or in-game items accumulated during a rental period are subject to the policies of the underlying platform (e.g. Steam) and are not guaranteed to be preserved or transferred.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+    </div>
+  </section>
+
+  <!-- §5 REFUNDS -->
+  <section class="tc-section" id="s5">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§5</div>
+      <div class="tc-section-title"><i class="fa-solid fa-rotate-left"></i><h2>Refunds &amp; Cancellations</h2></div>
+    </div>
+    <div class="highlight-box dark" style="margin-bottom:20px">
+      <h3><i class="fa-solid fa-shield-halved" style="color:var(--yellow)"></i> Customer protections</h3>
+      <p>The following refund rights exist regardless of other terms in this document. Nothing here overrides rights you hold under applicable consumer protection law.</p>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">5.1</div><div class="clause-body"><p class="clause-text">If a Service is not delivered within the timeframe communicated by the Seller at the time of payment, the Customer is entitled to a full refund of all amounts paid for that transaction.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">5.2</div><div class="clause-body"><p class="clause-text">If the delivered Service materially differs from the description provided at the time of sale, the Customer may request a full or partial refund within <code>48 hours</code> of delivery.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">5.3</div><div class="clause-body"><p class="clause-text">Advance payments are refundable in full if the Seller is unable to fulfill the order, or if the Customer cancels prior to the Seller initiating delivery. Once delivery has commenced, advance payments may be considered partially or fully earned at the Seller's discretion, subject to clause 5.1 and 5.2.</p></div></div>
+      <div class="clause"><div class="clause-id">5.4</div><div class="clause-body"><p class="clause-text">Refund requests must be submitted through the agreed communication channel with a clear description of the issue. The Seller will acknowledge requests within <code>72 hours</code> and resolve them within a reasonable period.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+      <div class="clause"><div class="clause-id">5.5</div><div class="clause-body"><p class="clause-text">Refunds will not be provided where the Customer's own actions (including breach of Section 7) caused the loss of access, unless otherwise required by applicable law.</p><span class="clause-tag tag-critical"><i class="fa-solid fa-triangle-exclamation"></i> Condition</span></div></div>
+    </div>
+  </section>
+
+  <!-- §6 OWNERSHIP -->
+  <section class="tc-section" id="s6">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§6</div>
+      <div class="tc-section-title"><i class="fa-solid fa-key"></i><h2>Ownership &amp; Licensing</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">6.1</div><div class="clause-body"><p class="clause-text">Unless a specific written agreement for permanent ownership transfer has been signed, all games, accounts, licenses, credentials, and digital assets remain the property of the Seller and/or the respective game developer, publisher, or platform.</p></div></div>
+      <div class="clause"><div class="clause-id">6.2</div><div class="clause-body"><p class="clause-text">Customers receive a limited, non-exclusive, non-transferable, revocable license to access Services solely for personal use during the agreed period.</p></div></div>
+      <div class="clause"><div class="clause-id">6.3</div><div class="clause-body"><p class="clause-text">Permanent purchase services, where explicitly offered and confirmed in writing, transfer Game Access rights as described in the specific offer. The scope of such transfer will be clearly documented at the time of sale.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">6.4</div><div class="clause-body"><p class="clause-text">All intellectual property rights in the underlying game software remain with the respective game developers, publishers, and rights holders. These Terms do not transfer any intellectual property rights to the Customer.</p></div></div>
+    </div>
+  </section>
+
+  <!-- §7 USER OBLIGATIONS -->
+  <section class="tc-section" id="s7">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§7</div>
+      <div class="tc-section-title"><i class="fa-solid fa-user-shield"></i><h2>User Obligations</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">7.1</div><div class="clause-body"><p class="clause-text">The Customer shall not share, distribute, resell, sublicense, or provide access to any account credentials, game access, or rented Service to any third party.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer obligation</span></div></div>
+      <div class="clause"><div class="clause-id">7.2</div><div class="clause-body"><p class="clause-text">The Customer shall not use the Services for any unlawful purpose, including but not limited to fraud, unauthorized access, intellectual property infringement, or violation of any applicable local, national, or international law.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer obligation</span></div></div>
+      <div class="clause"><div class="clause-id">7.3</div><div class="clause-body"><p class="clause-text">The Customer is responsible for maintaining the security of any account credentials provided. Any unauthorized access resulting from the Customer's failure to secure credentials is the Customer's responsibility.</p></div></div>
+      <div class="clause"><div class="clause-id">7.4</div><div class="clause-body"><p class="clause-text">The Customer agrees not to attempt to reverse-engineer, modify, circumvent, or exploit any technical protection measures associated with the Services.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer obligation</span></div></div>
+      <div class="clause"><div class="clause-id">7.5</div><div class="clause-body"><p class="clause-text">The Customer agrees to use the Services in a manner consistent with the underlying platform's (e.g. Steam's) Terms of Service, Community Guidelines, and applicable policies.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer obligation</span></div></div>
+    </div>
+  </section>
+
+  <!-- §8 AVAILABILITY -->
+  <section class="tc-section" id="s8">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§8</div>
+      <div class="tc-section-title"><i class="fa-solid fa-server"></i><h2>Service Availability</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">8.1</div><div class="clause-body"><p class="clause-text">Services are provided on a best-effort basis. The Seller will make reasonable efforts to maintain consistent availability throughout any agreed access period.</p></div></div>
+      <div class="clause"><div class="clause-id">8.2</div><div class="clause-body"><p class="clause-text">Service interruptions may occur due to maintenance, third-party platform changes (e.g. Steam updates), licensing changes, security incidents, or events beyond the Seller's reasonable control ("Force Majeure").</p></div></div>
+      <div class="clause"><div class="clause-id">8.3</div><div class="clause-body"><p class="clause-text">Planned maintenance that will affect access for more than <code>2 hours</code> will be communicated to affected Customers in advance where reasonably practicable.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">8.4</div><div class="clause-body"><p class="clause-text">Unplanned outages exceeding <code>24 hours</code> that are within the Seller's reasonable control will entitle affected Customers to a proportional remedy as described in Section 4.4 and Section 5.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+    </div>
+  </section>
+
+  <!-- §9 SUSPENSION -->
+  <section class="tc-section" id="s9">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§9</div>
+      <div class="tc-section-title"><i class="fa-solid fa-ban"></i><h2>Suspension &amp; Termination</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">9.1</div><div class="clause-body"><p class="clause-text">The Seller may suspend or terminate a Customer's access upon reasonable evidence of a material breach of these Terms, particularly Sections 7.1 through 7.5.</p></div></div>
+      <div class="clause"><div class="clause-id">9.2</div><div class="clause-body"><p class="clause-text">Where suspension is enacted for reasons unrelated to Customer breach, the Customer shall be entitled to a pro-rated refund for the unused portion of any paid access period.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">9.3</div><div class="clause-body"><p class="clause-text">Where termination is due to Customer breach, no refund obligation arises, unless required by applicable consumer protection law.</p></div></div>
+      <div class="clause"><div class="clause-id">9.4</div><div class="clause-body"><p class="clause-text">The Seller will provide written notice of termination with a brief statement of reason, except where immediate action is required to prevent ongoing harm or legal exposure.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+    </div>
+  </section>
+
+  <!-- §10 LIABILITY -->
+  <section class="tc-section" id="s10">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§10</div>
+      <div class="tc-section-title"><i class="fa-solid fa-gavel"></i><h2>Limitation of Liability</h2></div>
+    </div>
+    <div class="highlight-box yellow" style="margin-bottom:20px">
+      <h3><i class="fa-solid fa-triangle-exclamation"></i> Note on legal rights</h3>
+      <p>Nothing in this section limits liability for fraud, personal injury caused by negligence, or any other matter where limitation is prohibited by applicable law, including the Consumer Protection Act (India) or equivalent legislation.</p>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">10.1</div><div class="clause-body"><p class="clause-text">To the maximum extent permitted by applicable law, the Seller's total liability for any claim arising under these Terms shall not exceed the total amount paid by the Customer for the specific Service in question during the three (3) months preceding the claim.</p></div></div>
+      <div class="clause"><div class="clause-id">10.2</div><div class="clause-body"><p class="clause-text">The Seller is not liable for indirect or consequential losses such as lost gaming time, lost in-game progress, or reputational harm, except where such losses result from the Seller's gross negligence or willful misconduct.</p></div></div>
+      <div class="clause"><div class="clause-id">10.3</div><div class="clause-body"><p class="clause-text">Nothing in this Section removes the Customer's right to seek remedies under applicable consumer protection legislation, including but not limited to the Consumer Protection Act, 2019 (India).</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+    </div>
+  </section>
+
+  <!-- §11 DISPUTES -->
+  <section class="tc-section" id="s11">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§11</div>
+      <div class="tc-section-title"><i class="fa-solid fa-handshake"></i><h2>Dispute Resolution</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">11.1</div><div class="clause-body"><p class="clause-text">In the event of a dispute, both parties agree to first attempt resolution through direct good-faith communication within <code>14 days</code> of the dispute arising.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+      <div class="clause"><div class="clause-id">11.2</div><div class="clause-body"><p class="clause-text">If direct resolution is unsuccessful, either party may pursue remedies available under applicable law, including consumer dispute resolution forums and courts of competent jurisdiction in India.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+      <div class="clause"><div class="clause-id">11.3</div><div class="clause-body"><p class="clause-text">These Terms are governed by the laws of India. Any legal proceedings shall be subject to the jurisdiction of courts in Gujarat, India.</p></div></div>
+      <div class="clause"><div class="clause-id">11.4</div><div class="clause-body"><p class="clause-text">Nothing in this Section prevents a Customer from filing a complaint with the National Consumer Disputes Redressal Commission (NCDRC) or any other statutory consumer body.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+    </div>
+  </section>
+
+  <!-- §12 MODIFICATIONS -->
+  <section class="tc-section" id="s12">
+    <div class="tc-section-head">
+      <div class="tc-section-num">§12</div>
+      <div class="tc-section-title"><i class="fa-solid fa-pen-to-square"></i><h2>Modifications to Terms</h2></div>
+    </div>
+    <div class="clause-list">
+      <div class="clause"><div class="clause-id">12.1</div><div class="clause-body"><p class="clause-text">The Seller reserves the right to modify these Terms at any time. Material changes will be communicated to active Customers at least <code>7 days</code> before taking effect.</p><span class="clause-tag tag-buyer"><i class="fa-solid fa-user"></i> Customer right</span></div></div>
+      <div class="clause"><div class="clause-id">12.2</div><div class="clause-body"><p class="clause-text">Continued use of the Services after the effective date of revised Terms constitutes acceptance of those Terms. Customers who do not accept revised Terms may terminate their service and, where applicable, receive a pro-rated refund.</p><span class="clause-tag tag-mutual"><i class="fa-solid fa-circle-half-stroke"></i> Both parties</span></div></div>
+      <div class="clause"><div class="clause-id">12.3</div><div class="clause-body"><p class="clause-text">The version and effective date of the current Terms will always be displayed at the top of this document.</p></div></div>
+    </div>
+  </section>
+
+  <hr class="tc-divider">
+
+  <!-- ACCEPTANCE -->
+  <div class="acceptance-box">
+    <h2><i class="fa-solid fa-file-signature"></i> Acceptance of Terms</h2>
+    <p>
+      By making a payment, placing an order, renting a game, receiving access, or continuing to use any Service, the Customer confirms they have read, understood, and agreed to all Terms and Conditions set out in this document. These Terms constitute the full agreement between the Seller and the Customer for the Services described herein.
+    </p>
+    <p>
+      If you do not agree to any part of these Terms, you should not proceed with any transaction or use of the Services.
+    </p>
+    <div class="acceptance-date">
+      <span><i class="fa-regular fa-calendar"></i> Effective date: June 2025</span>
+      <span><i class="fa-solid fa-code-branch"></i> Version: 1.0</span>
+      <span><i class="fa-solid fa-location-dot"></i> Jurisdiction: Gujarat, India</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><i class="fa-brands fa-steam"></i>&nbsp; Steam Opt Guide — Gajjar</div>
+    <a class="back-btn" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to guide</a>
+    <div class="footer-note">// Gujarat, India &nbsp;·&nbsp; v1.0 June 2025</div>
+  </div>
+</footer>
+
+</body>
+</html>
